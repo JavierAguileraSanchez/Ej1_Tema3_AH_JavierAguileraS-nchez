@@ -1,0 +1,7 @@
+{
+  "name": "Ej2_Tema3_JavierAguileraSánchez",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
