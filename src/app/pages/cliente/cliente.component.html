@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Cliente</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="clienteForm" (ngSubmit)="guardar()">
+
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input formControlName="nombre"></ion-input>
+    </ion-item>
+    <div *ngIf="clienteForm.get('nombre')?.touched && clienteForm.get('nombre')?.invalid" style="color:red">
+      Nombre es requerido
+    </div>
+
+    <ion-item>
+      <ion-label position="floating">Apellido</ion-label>
+      <ion-input formControlName="apellido"></ion-input>
+    </ion-item>
+    <div *ngIf="clienteForm.get('apellido')?.touched && clienteForm.get('apellido')?.invalid" style="color:red">
+      Apellido es requerido
+    </div>
+
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input formControlName="email"></ion-input>
+    </ion-item>
+    <div *ngIf="clienteForm.get('email')?.touched && clienteForm.get('email')?.invalid" style="color:red">
+      Email inválido
+    </div>
+
+    <ion-item>
+      <ion-label position="floating">Nacionalidad</ion-label>
+      <ion-input formControlName="nacionalidad"></ion-input>
+    </ion-item>
+    <div *ngIf="clienteForm.get('nacionalidad')?.touched && clienteForm.get('nacionalidad')?.invalid" style="color:red">
+      Nacionalidad es requerida
+    </div>
+
+    <ion-button type="submit" [disabled]="clienteForm.invalid">Guardar</ion-button>
+
+  </form>
+</ion-content>
